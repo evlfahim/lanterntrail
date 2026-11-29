@@ -30,7 +30,7 @@ Keep src/core pure and dependency-free (seeded RNG, generator, visibility, movem
 
 ## Steps
 - [x] 1. Scaffold Vite+TypeScript app and add Vitest: npm create vite@latest . -- --template vanilla-ts && npm i -D vitest && npm pkg set scripts.test='vitest run'
-- [ ] 2. Create src/core and src/ui split; move state, RNG, generator, visibility, movement, events, and save/load into src/core
+- [x] 2. Create src/core and src/ui split; move state, RNG, generator, visibility, movement, events, and save/load into src/core
 - [ ] 3. Implement seeded RNG and ruin generator; verify determinism with a unit test
 - [ ] 4. Implement lantern visibility model: radius, flicker, falloff, explored memory; verify with tests
 - [ ] 5. Implement lantern movement, collision, and hazards; verify with tests

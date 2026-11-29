@@ -1,0 +1,2 @@
+- 2026-11-30 00:25 Step 1 done: Vite+TypeScript scaffold already in place (vanilla-ts template, src/core split, vitest 5.1.2, test script). Verified: npm test passes (smoke test) and npm run build succeeds (tsc + vite build).
+- 2026-11-30 00:30 Step 2 done: src/core (types, rng, generator, visibility, movement, events, save, state, index) and src/ui/app.ts split; tests pass (5), build succeeds.
