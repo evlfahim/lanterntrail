@@ -34,7 +34,7 @@ Keep src/core pure and dependency-free (seeded RNG, generator, visibility, movem
 - [x] 3. Implement seeded RNG and ruin generator; verify determinism with a unit test
 - [x] 4. Implement lantern visibility model: radius, flicker, falloff, explored memory; verify with tests
 - [x] 5. Implement lantern movement, collision, and hazards; verify with tests
-- [ ] 6. Implement shrines/events and run scoring; verify with tests
+- [x] 6. Implement shrines/events and run scoring; verify with tests
 - [ ] 7. Implement save/load and deterministic replay from seed; verify with tests
 - [ ] 8. Build Canvas renderer with light mask, vignette, particles, and ruin layers
 - [ ] 9. Add HUD/menus: title, pause, settings, run summary
