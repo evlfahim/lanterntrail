@@ -2,6 +2,7 @@ import { createGame, movePlayer, updateVisibility, createVisibility, decayMemory
 import type { GameState, Visibility } from '../core/index.ts'
 import { Renderer } from './renderer.ts'
 import { Hud, loadSettings, saveSettings } from './hud.ts'
+import { SoundFX } from './audio.ts'
 import type { HudSettings } from './hud.ts'
 
 export class App {
@@ -15,6 +16,7 @@ export class App {
   private last = 0
   private settingsOpen = false
   private seed: string | number
+  private sfx = new SoundFX()
 
   constructor(canvas: HTMLCanvasElement, seed: string | number = 'lanterntrail') {
     this.seed = seed
@@ -23,18 +25,19 @@ export class App {
     this.vis = createVisibility(this.state.ruin.width, this.state.ruin.height)
     this.renderer = new Renderer(canvas)
     this.settings = loadSettings()
+    this.sfx.enabled = this.settings.sound
     this.hud = new Hud(document.getElementById('hud')!)
     this.hud.setSettings(this.settings)
     this.hud.setPhase('title')
     this.hud.onAction(a => this.handleAction(a))
-    this.hud.onSetting((k, v) => { this.settings[k] = v; saveSettings(this.settings) })
+    this.hud.onSetting((k, v) => { this.settings[k] = v; this.sfx.enabled = this.settings.sound; saveSettings(this.settings) })
     window.addEventListener('keydown', e => this.onKey(e, true))
     window.addEventListener('keyup', e => this.onKey(e, false))
   }
 
   private onKey(e: KeyboardEvent, down: boolean): void {
     const k = e.key.toLowerCase()
-    if (down) this.keys.add(k); else this.keys.delete(k)
+    if (down) { this.keys.add(k); this.sfx.unlock() } else this.keys.delete(k)
     if (down && (k === 'escape' || k === 'p')) this.togglePause()
     if (down && k === 'enter' && this.state.status === 'title') this.startRun()
   }
@@ -51,6 +54,8 @@ export class App {
   }
 
   private startRun(): void {
+    this.sfx.unlock()
+    this.sfx.play('start')
     this.state.status = 'playing'
     this.hud.setPhase('playing')
     this.hud.showSettings(false)
@@ -59,8 +64,8 @@ export class App {
 
   private togglePause(): void {
     if (this.settingsOpen) { this.settingsOpen = false; this.hud.showSettings(false); return }
-    if (this.state.status === 'playing') { this.state.status = 'paused'; this.hud.setPhase('paused') }
-    else if (this.state.status === 'paused') { this.state.status = 'playing'; this.hud.setPhase('playing') }
+    if (this.state.status === 'playing') { this.state.status = 'paused'; this.hud.setPhase('paused'); this.sfx.play('pause') }
+    else if (this.state.status === 'paused') { this.state.status = 'playing'; this.hud.setPhase('playing'); this.sfx.unlock() }
   }
 
   private restart(): void {
@@ -93,7 +98,8 @@ export class App {
   step(dt: number, dx: number, dy: number): void {
     if (this.state.status !== 'playing') return
     movePlayer(this.state, dx, dy, dt)
-    updateRun(this.state, dt)
+    const events = updateRun(this.state, dt)
+    for (const ev of events) this.sfx.playEvent(ev)
     updateVisibility(this.vis, this.state.player, this.state.fuel, this.state.stats.timeAlive)
     decayMemory(this.vis, dt)
     if (this.state.fuel <= 0 && this.state.status === 'playing') {
