@@ -40,4 +40,4 @@ Keep src/core pure and dependency-free (seeded RNG, generator, visibility, movem
 - [x] 9. Add HUD/menus: title, pause, settings, run summary
 - [x] 10. Add optional WebAudio feedback behind a toggle
 - [x] 11. Run full test suite and fix failures: npm test
-- [ ] 12. Write README with how to run locally and how to package/import the core as a plugin
+- [x] 12. Write README with how to run locally and how to package/import the core as a plugin
